@@ -17,6 +17,21 @@
 npm install shadcnui-showcase
 ```
 
+## Make a barrel file
+
+shadcn writes each component to its own file, so add an `index.ts` beside them that re-exports everything:
+
+```ts
+// components/ui/index.ts
+export * from "./button";
+export * from "./badge";
+export * from "./card";
+```
+
+The Chart and Sonner cards are opt-in: re-export `Bar`, `BarChart`, `CartesianGrid`, and `XAxis` from `recharts`, and `toast` from `sonner`, to enable them.
+
+## Pass it to ShadcnUIShowcase
+
 ```tsx
 "use client";
 
@@ -28,19 +43,6 @@ export default function Page() {
 }
 ```
 
-Components are matched by their shadcn export name. Only the ones you pass are rendered, so a partial install just produces a smaller grid.
-
-## The barrel file
-
-shadcn writes each component to its own file, so add an `index.ts` beside them that re-exports everything:
-
-```ts
-// components/ui/index.ts
-export * from "./button";
-export * from "./badge";
-export * from "./card";
-```
-
 No barrel? Pass components directly instead:
 
 ```tsx
@@ -50,10 +52,10 @@ import { Badge } from "@/components/ui/badge";
 <ShadcnUIShowcase {...{ Button, Badge }} />;
 ```
 
+## Unstyled grid?
+
 Tailwind has to scan the package or the grid renders unstyled:
 
 ```css
 @source "../node_modules/shadcnui-showcase/dist/**/*.js";
 ```
-
-The Chart and Sonner cards are opt-in: re-export `Bar`, `BarChart`, `CartesianGrid`, and `XAxis` from `recharts`, and `toast` from `sonner`, to enable them.
