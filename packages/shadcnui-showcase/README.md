@@ -28,8 +28,6 @@ export default function Page() {
 }
 ```
 
-Components are matched by their shadcn export name. Only the ones you pass are rendered, so a partial install just produces a smaller grid.
-
 ## The barrel file
 
 shadcn writes each component to its own file, so add an `index.ts` beside them that re-exports everything:
