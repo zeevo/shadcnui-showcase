@@ -1,5 +1,11 @@
 # shadcnui-showcase
 
+## 0.1.1
+
+### Patch Changes
+
+- 6e4ac8c: Remove the "What's inside" section from the README.
+
 ## 0.1.0
 
 ### Minor Changes

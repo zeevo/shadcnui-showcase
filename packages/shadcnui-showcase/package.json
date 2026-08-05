@@ -1,6 +1,6 @@
 {
   "name": "shadcnui-showcase",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "One React component that renders every shadcn/ui component and all of its variations in a masonry grid.",
   "license": "MIT",
   "author": "zeevo",
