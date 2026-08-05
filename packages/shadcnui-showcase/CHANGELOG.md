@@ -1,5 +1,11 @@
 # shadcnui-showcase
 
+## 0.1.2
+
+### Patch Changes
+
+- 9acd611: Restructure the README around install, barrel file, usage, and styling.
+
 ## 0.1.1
 
 ### Patch Changes
