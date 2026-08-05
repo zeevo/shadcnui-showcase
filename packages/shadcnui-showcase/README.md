@@ -56,10 +56,4 @@ Tailwind has to scan the package or the grid renders unstyled:
 @source "../node_modules/shadcnui-showcase/dist/**/*.js";
 ```
 
-## What's inside
-
-- **59 components**, each with its variants, sizes, and states
-- **Your theme**: chrome is built from your own shadcn tokens, so it inherits light and dark mode
-- **No runtime dependencies**, React 19+ as a peer
-
 The Chart and Sonner cards are opt-in: re-export `Bar`, `BarChart`, `CartesianGrid`, and `XAxis` from `recharts`, and `toast` from `sonner`, to enable them.
