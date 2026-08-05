@@ -1,0 +1,89 @@
+name: Pull Request
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  NODE_VERSION: "22"
+  PNPM_VERSION: "9.0.0"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        run: pnpm build
+
+  # Guards the published artifact: exports resolution, file list, and the
+  # "use client" directive that RSC consumers depend on.
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: ${{ env.PNPM_VERSION }}
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build package
+        run: pnpm --filter shadcnui-showcase build
+
+      - name: Assert "use client" survived the build
+        run: |
+          head -1 packages/shadcnui-showcase/dist/showcase.js | grep -q 'use client' \
+            || { echo "::error::\"use client\" directive was stripped from dist/showcase.js"; exit 1; }
+
+      - name: Lint published package manifest
+        working-directory: packages/shadcnui-showcase
+        run: pnpm exec publint
+
+      # Packs with pnpm, not npm: publishConfig.exports is a pnpm-only feature,
+      # so an npm-packed tarball would still point at src/ and fail to resolve.
+      # cjs-resolves-to-esm is expected and intended for an ESM-only package.
+      - name: Check type resolution
+        working-directory: packages/shadcnui-showcase
+        run: |
+          pnpm pack --pack-destination "$RUNNER_TEMP"
+          pnpm exec attw "$RUNNER_TEMP"/shadcnui-showcase-*.tgz --ignore-rules cjs-resolves-to-esm

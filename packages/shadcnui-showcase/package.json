@@ -1,0 +1,63 @@
+{
+  "name": "shadcnui-showcase",
+  "version": "0.0.0",
+  "description": "One React component that renders every shadcn/ui component and all of its variations in a masonry grid.",
+  "license": "MIT",
+  "author": "zeevo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zeevo/shadcnui-showcase.git",
+    "directory": "packages/shadcnui-showcase"
+  },
+  "homepage": "https://github.com/zeevo/shadcnui-showcase#readme",
+  "bugs": "https://github.com/zeevo/shadcnui-showcase/issues",
+  "type": "module",
+  "sideEffects": false,
+  "files": [
+    "dist"
+  ],
+  "keywords": [
+    "shadcn",
+    "shadcn-ui",
+    "react",
+    "components",
+    "showcase",
+    "gallery"
+  ],
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "main": "./dist/index.js",
+    "types": "./dist/index.d.ts",
+    "exports": {
+      ".": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      }
+    }
+  },
+  "scripts": {
+    "build": "tsdown",
+    "lint": "oxlint --fix",
+    "lint:check": "oxlint",
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "node -e \"if(!/^pnpm/.test(process.env.npm_config_user_agent||''))throw new Error('Publish with pnpm, not npm. publishConfig.exports is a pnpm-only feature; npm would ship exports pointing at src/, which is excluded from the tarball.')\" && pnpm build"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
+    "@shadcn-showcase/typescript-config": "workspace:*",
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "oxlint": "^1.74.0",
+    "publint": "^0.3.23",
+    "tsdown": "^0.22.14",
+    "typescript": "6.0.2"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "react-dom": ">=19.0.0"
+  }
+}

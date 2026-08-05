@@ -1,0 +1,13 @@
+{
+  "extends": "@shadcn-showcase/typescript-config/react-library.json",
+  "compilerOptions": {
+    "outDir": "dist",
+    "strictNullChecks": true,
+    // Source-only package, always consumed through a bundler. NodeNext would
+    // demand explicit .js extensions on the relative imports below.
+    "module": "preserve",
+    "moduleResolution": "bundler"
+  },
+  "include": ["src"],
+  "exclude": ["node_modules", "dist"]
+}

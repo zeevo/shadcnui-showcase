@@ -15,7 +15,7 @@ const geistMono = localFont({
 
 export const metadata: Metadata = {
   title: "shadcn-showcase",
-  description: "Next + Nest = Newt",
+  description: "Next.js + shadcn/ui",
   icons: {
     icon: [
       { url: "/icon0.svg", type: "image/svg+xml" },
